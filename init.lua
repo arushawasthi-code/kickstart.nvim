@@ -99,7 +99,7 @@ do
   vim.g.maplocalleader = ' '
 
   -- Set to true if you have a Nerd Font installed and selected in the terminal
-  vim.g.have_nerd_font = false
+  vim.g.have_nerd_font = true
 
   -- [[ Setting options ]]
   --  See `:help vim.o`
@@ -110,7 +110,7 @@ do
   vim.o.number = true
   -- You can also add relative line numbers, to help with jumping.
   --  Experiment for yourself to see if you like it!
-  -- vim.o.relativenumber = true
+  vim.o.relativenumber = true
 
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
@@ -701,7 +701,7 @@ do
     --    https://github.com/pmizio/typescript-tools.nvim
     --
     -- But for many setups, the LSP (`ts_ls`) will work just fine
-    -- ts_ls = {},
+    ts_ls = {},
 
     stylua = {}, -- Used to format Lua code
 
@@ -784,6 +784,11 @@ do
       local enabled_filetypes = {
         -- lua = true,
         -- python = true,
+        javascript = { 'prettierd' },
+        typescript = { 'prettierd' },
+        javascriptreact = { 'prettierd' },
+        typescriptreact = { 'prettierd' },
+        json = { 'prettierd' },
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
         return { timeout_ms = 500 }
@@ -802,6 +807,11 @@ do
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      javascript = { 'prettierd' },
+      typescript = { 'prettierd' },
+      javascriptreact = { 'prettierd' },
+      typescriptreact = { 'prettierd' },
+      json = { 'prettierd' },
     },
   }
 
@@ -972,6 +982,54 @@ do
   -- require 'kickstart.plugins.autopairs'
   -- require 'kickstart.plugins.neo-tree'
   -- require 'kickstart.plugins.gitsigns' -- adds gitsigns recommended keymaps
+
+  -- (SELF ADDED) neo-tree
+  vim.pack.add {
+    -- deps
+    gh 'nvim-tree/nvim-web-devicons',
+    gh 'MunifTanjim/nui.nvim',
+    gh 'nvim-neo-tree/neo-tree.nvim',
+  }
+  require('neo-tree').setup {
+    close_if_last_window = true, -- close neovim if neo-tree is the last window
+    filesystem = {
+      follow_current_file = {
+        enabled = true, -- highlight current file in tree automatically
+      },
+      use_libuv_file_watcher = true, -- auto-refresh tree when files change on disk
+      filtered_items = {
+        hide_dotfiles = false, -- show .env files etc
+        hide_gitignored = true,
+        hide_by_name = { 'node_modules' }, -- important for your monorepo
+      },
+      git_status_scope_to_path = true, -- monorepo perf improvement
+    },
+    window = {
+      width = 35,
+      mappings = {
+        ['l'] = 'open', -- open with l (feels natural in vim)
+        ['h'] = 'close_node', -- close with h
+      },
+    },
+  }
+  -- Toggle keymap
+  vim.keymap.set('n', '<leader>e', ':Neotree toggle<CR>', { desc = 'Toggle file tree' })
+  vim.keymap.set('n', '<leader>o', ':Neotree reveal<CR>', { desc = 'Reveal current file in tree' })
+
+  -- lazygit (git tui)
+  vim.pack.add({ gh 'kdheepak/lazygit.nvim' })
+  vim.keymap.set('n', '<leader>lg', ':LazyGit<CR>', { desc = 'Open LazyGit' })
+
+  vim.pack.add({ gh 'coder/claudecode.nvim' })
+  require('claudecode').setup({
+    diff_opts = {
+      layout = 'vertical',
+    },
+    auto_insert = true,
+  })
+  vim.keymap.set('n', '<leader>ac', ':ClaudeCode<CR>', { desc = 'Toggle Claude Code' })
+  vim.keymap.set('v', '<leader>ac', ':ClaudeCodeSend<CR>', { desc = 'Send selection to Claude' })
+  vim.keymap.set('n', '<leader>aa', ':ClaudeCodeAdd<CR>', { desc = 'Add file to Claude context' })
 
   -- NOTE: You can add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
   --
