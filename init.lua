@@ -1024,6 +1024,9 @@ do
   require('claudecode').setup({
     diff_opts = {
       layout = 'vertical',
+      keep_terminal_focus = true,
+      open_in_new_tab = true,
+      hide_terminal_in_new_tab = true,
     },
     auto_insert = true,
   })
