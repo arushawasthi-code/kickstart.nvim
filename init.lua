@@ -906,11 +906,11 @@ do
     -- Blink.cmp includes an optional, recommended rust fuzzy matcher,
     -- which automatically downloads a prebuilt binary when enabled.
     --
-    -- By default, we use the Lua implementation instead, but you may enable
-    -- the rust implementation via `'prefer_rust_with_warning'`
+    -- Kickstart defaults to the Lua implementation; this config uses the Rust one via
+    -- `'prefer_rust_with_warning'`, which falls back to Lua with a warning if the download fails.
     --
     -- See `:help blink-cmp-config-fuzzy` for more information
-    fuzzy = { implementation = 'lua' },
+    fuzzy = { implementation = 'prefer_rust_with_warning' },
 
     -- Shows a signature help window while you type arguments for a function
     signature = { enabled = true },
@@ -1050,6 +1050,15 @@ do
   vim.keymap.set('n', '<leader>ac', ':ClaudeCode<CR>', { desc = 'Toggle Claude Code' })
   vim.keymap.set('v', '<leader>ac', ':ClaudeCodeSend<CR>', { desc = 'Send selection to Claude' })
   vim.keymap.set('n', '<leader>aa', ':ClaudeCodeAdd<CR>', { desc = 'Add file to Claude context' })
+
+  -- Renaming an HTML or JSX tag renames its matching tag; typing a new tag adds its closing tag.
+  vim.pack.add({ gh 'windwp/nvim-ts-autotag' })
+  require('nvim-ts-autotag').setup()
+
+  -- Review changes as VS Code-style diffs: `:CodeDiff` for uncommitted work, `:CodeDiff master`
+  -- for a branch, `:CodeDiff pr 123` for a pull request. Downloads its diff library on first use.
+  vim.pack.add({ gh 'esmuellert/codediff.nvim' })
+  vim.keymap.set('n', '<leader>gd', ':CodeDiff<CR>', { desc = '[G]it [D]iff of uncommitted changes' })
 
   -- NOTE: You can add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
   --
