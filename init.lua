@@ -376,6 +376,23 @@ do
     },
   }
 
+  -- [ Custom Keymaps ]
+  -- Force terminals to open in the bottom
+-- Open terminal in current tab (bottom split)
+  vim.keymap.set('n', '<leader>tt', function()
+    vim.cmd('botright split')
+    vim.cmd('resize 10')
+    vim.cmd('terminal')
+    vim.cmd('startinsert')
+  end, { desc = 'Open terminal in current tab' })
+
+  -- Open terminal in new tab
+  vim.keymap.set('n', '<leader>tn', function()
+    vim.cmd('tabnew')
+    vim.cmd('terminal')
+    vim.cmd('startinsert')
+  end, { desc = 'Open terminal in new tab' })
+
   -- [[ Colorscheme ]]
   -- You can easily change to a different colorscheme.
   -- Change the name of the colorscheme plugin below, and then
